@@ -1,0 +1,27 @@
+# ============================================================================
+#  301 redirect: t3codedocs.com  ->  bugswiki.com
+#
+#  Upload this file as  .htaccess  into public_html/ on the OLD Hostinger site
+#  (t3codedocs.com), replacing the existing .htaccess.
+#
+#  IMPORTANT
+#  - Keep the old domain and this file live for AT LEAST 6-12 months.
+#    Google needs to see the 301 repeatedly to transfer ranking signals, and
+#    removing it early throws away the equity the migration is meant to save.
+#  - Do NOT delete the old site's files until you have confirmed in Search
+#    Console that the new URLs are indexed.
+#  - Paths map 1:1, so every existing ranking URL lands on its exact
+#    counterpart. No page should ever hit the homepage fallback.
+# ============================================================================
+
+RewriteEngine On
+
+# Preserve the full path and query string on every request.
+RewriteCond %{HTTP_HOST} ^(www\.)?t3codedocs\.com$ [NC]
+RewriteRule ^(.*)$ https://bugswiki.com/$1 [R=301,L,QSA]
+
+# Fallback: if the host check above is ever bypassed by hosting config,
+# still redirect rather than serving stale duplicate content.
+RewriteRule ^(.*)$ https://bugswiki.com/$1 [R=301,L,QSA]
+
+ErrorDocument 404 https://bugswiki.com/404.html
