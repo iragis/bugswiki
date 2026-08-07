@@ -63,19 +63,19 @@ DISCORD = "https://discord.gg/jn4EGJjrvv"
 
 NAV = [
     ("Start here", [
-        ("/", "What is T3 Code?"),
-        ("/docs/", "All documentation"),
+        ("/", "Home"),
+        ("/troubleshooting/", "Error index"),
         ("/docs/quickstart/", "Quickstart"),
         ("/docs/install/", "Installation"),
         ("/faq/", "FAQ"),
     ]),
-    ("Install", [
+    ("T3 Code install", [
         ("/docs/install/npx/", "npx t3 (no install)"),
         ("/docs/install/windows/", "Windows"),
         ("/docs/install/macos/", "macOS"),
         ("/docs/install/linux/", "Linux"),
     ]),
-    ("Guides", [
+    ("T3 Code guides", [
         ("/docs/runtime-modes/", "Runtime modes"),
         ("/docs/worktrees-and-git/", "Worktrees, diffs & PRs"),
         ("/docs/remote-access/", "Remote access"),
@@ -84,7 +84,7 @@ NAV = [
         ("/docs/mobile/android/", "Android"),
         ("/docs/updates/", "Updates & nightly builds"),
     ]),
-    ("Reference", [
+    ("T3 Code reference", [
         ("/docs/cli/", "CLI reference"),
         ("/docs/configuration/", "Configuration & ports"),
         ("/docs/architecture/", "Architecture"),
@@ -98,7 +98,7 @@ NAV = [
         ("/providers/gemini/", "Gemini & others"),
     ]),
     ("Troubleshooting", [
-        ("/troubleshooting/", "All fixes"),
+        ("/troubleshooting/", "All errors"),
         ("/troubleshooting/timed-out-waiting-for-initialize/", "Timed out waiting for initialize"),
         ("/troubleshooting/codex-not-found/", "'codex' not found"),
         ("/troubleshooting/port-3773-in-use/", "Port 3773 in use"),

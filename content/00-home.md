@@ -1,127 +1,111 @@
 ---
 slug:
-title: T3 Code Docs — Setup, Guides & Troubleshooting
-h1: T3 Code documentation, in plain English
+title: Bugs Wiki — Known Bugs & Fixes for AI Coding Tools
+h1: Known bugs, and what actually fixes them
 crumb: Home
-description: A community reference for T3 Code, the open-source GUI for Codex, Claude Code, Cursor and OpenCode. Install guides, remote access, worktrees and real fixes.
-keywords: t3 code docs, t3code docs, t3 code documentation, t3 code, what is t3 code, t3 code guide
-updated: 2026-07-27
-related: docs/quickstart, docs/install, troubleshooting, compare
+description: An independent record of real, traceable bugs in AI coding tools — Codex, Claude Code, Cursor, OpenCode and T3 Code. Every fix links to the issue behind it.
+keywords: ai coding tool errors, codex errors, claude code errors, coding agent troubleshooting, known bugs
+updated: 2026-08-07
+related: troubleshooting, codex/download, docs/quickstart, faq
 ---
 
-T3 Code is an open-source, MIT-licensed web GUI for coding agents. Instead of running Codex or
-Claude Code in a terminal tab, you get a browser (or desktop) interface with threads, a diff viewer,
-git worktree management and one-click pull requests — all driving the same agent CLIs you already
-have installed.
+AI coding tools ship fast and break often. When yours does, you get an error string, a search box,
+and a lot of pages telling you to reinstall.
 
-This site is a **community reference**. The project moves fast — nightly builds ship most days — so
-the goal here is a stable, searchable place for the things the official docs cover briefly or not at
-all: the exact install command per platform, what actually happens on a remote box, and the error
-messages that send people to GitHub issues.
+This site does something narrower and more useful: **for each real error message, it records what the
+error actually means, which upstream issue is tracking it, what has been reported to work, and what
+people have already tried that doesn't.**
 
-:::tip Start here
-New to T3 Code? Run `npx t3@latest` and read the [quickstart](/docs/quickstart/). It takes about two
-minutes if you already have a provider CLI authenticated.
+:::tip Have an error message?
+Paste it into the search box at the top, or press `/`. Most pages here are named after the exact
+string you'd see in your terminal.
 :::
 
-## Jump straight in
+## Start with your error
 
-- [**Quickstart**](/docs/quickstart/) — from zero to a working agent thread
-- [**Installation**](/docs/install/) — npx, Windows, macOS, Linux
-- [**Remote access**](/docs/remote-access/) — run the server on one machine, use it from another
-- [**Troubleshooting**](/troubleshooting/) — the seven errors that account for most support traffic
-- [**Alternatives**](/compare/) — how it stacks up against Conductor, Cursor and the Codex app
-- [**News**](/news/) — what changed in recent builds
-
-## What T3 Code actually is
-
-It helps to be precise, because the name causes confusion. T3 Code is **not** an AI model, and it is
-**not** [Create T3 App](https://create.t3.gg/) (the Next.js/tRPC/Prisma starter from the same people).
-It is a *client* — a front end that talks to coding agents you already pay for.
-
-| It is | It is not |
+| Error | Tool |
 | --- | --- |
-| A GUI wrapper around agent CLIs | An AI model or an API provider |
-| Bring-your-own-key / your own subscription | A new subscription to buy |
-| Open source, MIT licensed | Closed or paid tiers |
-| A thread + git workflow layer | A full IDE replacement |
-| Web app + Electron desktop app | A VS Code extension |
+| [`manifest entry is missing required path`](/troubleshooting/codex-manifest-entry-missing/) | Codex |
+| [`failed to start codex app-server` (os error 3)](/troubleshooting/failed-to-start-codex-app-server/) | Codex |
+| [`Codex app-server process is not available`](/troubleshooting/codex-process-not-available/) | Codex |
+| [`Couldn't set up admin sandbox`](/troubleshooting/codex-couldnt-set-up-sandbox/) | Codex, Windows |
+| [`exceeded retry limit, last status: 429`](/troubleshooting/codex-429-exceeded-retry-limit/) | Codex |
+| [`Timed out waiting for initialize`](/troubleshooting/timed-out-waiting-for-initialize/) | Codex, T3 Code |
+| [`'codex' not found` but it works in your shell](/troubleshooting/codex-not-found/) | Any GUI |
 
-Under the hood, your browser holds a WebSocket connection to a small Node server on your machine.
-That server launches the provider CLI as a subprocess and speaks JSON-RPC to it over stdio, then
-streams structured events back to the UI. Nothing is proxied through a T3 server — see
-[architecture](/docs/architecture/) for the full path.
+[Full error index →](/troubleshooting/)
 
-## Supported providers
+## Why these pages are different
 
-Four agents are supported today. You install and authenticate each one yourself; T3 Code just drives it.
+Most troubleshooting content is written by guessing. These pages are written from the issue trackers.
 
-| Provider | Auth command | Notes |
-| --- | --- | --- |
-| [Codex](/providers/codex/) | `codex login` | The original and best-tested integration |
-| [Claude Code](/providers/claude-code/) | `claude auth login` | Works with a Claude subscription or API key |
-| [Cursor](/providers/cursor/) | `cursor-agent login` | Uses the Cursor agent CLI, not the IDE |
-| [OpenCode](/providers/opencode/) | `opencode auth login` | Open-source agent, broad model support |
+**Many of these bugs are open and unfixed.** When that's the case, this site says so — with the issue
+number — instead of inventing a fix. Knowing "this is a known bug, stop reinstalling, subscribe to
+issue #17179" is more valuable than a plausible-sounding remedy that was never going to work.
 
-Asking about [Gemini, Ollama, OpenRouter or local models](/providers/gemini/)? That page covers what
-is and isn't wired up, and the honest answer for each.
+Some concrete examples of what that looks like:
 
-## Why the git integration is the actual selling point
+- The Codex Windows sandbox can rewrite your project's file ownership to an identity that no longer
+  resolves. There are three `icacls` commands that reportedly fixed it **permanently** —
+  [here they are](/troubleshooting/codex-couldnt-set-up-sandbox/).
+- `exceeded retry limit, last status: 429` is usually read as rate limiting. But 401 and 503 wear the
+  same wrapper and have nothing in common with it — and there are documented cases of 429 firing with
+  99% of quota remaining. [Read the status code, not the wrapper](/troubleshooting/codex-429-exceeded-retry-limit/).
+- Reinstalling the Microsoft Store build of Codex doesn't fix most Windows failures, because the
+  restrictive ACLs come back with it. [Changing install method does](/codex/download/).
 
-Most people arrive for "a nicer chat window" and stay for the git plumbing. Each thread can be mapped
-to its own [git worktree](/docs/worktrees-and-git/), so three agents can work on three branches in
-three directories at once without stepping on each other. When one finishes, the diff viewer and a
-single control cluster take you from review to commit to pushed pull request.
+## By tool
 
-That is the workflow difference versus a terminal: you are not the one running `git worktree add`,
-remembering which tab is on which branch, or writing the PR body.
+**[Codex](/codex/download/)** — the deepest coverage here: install and download routes, the
+app-server protocol and SDKs, and the error clusters above.
 
-## Cost
+**[Claude Code](/providers/claude-code/)** — coverage is expanding; connection errors, exit codes and
+hook failures are next.
 
-T3 Code itself is free and MIT licensed — there is no paid tier and no account to create. You pay
-whatever your underlying provider costs: an OpenAI or Anthropic subscription, or per-token API usage.
-The [FAQ](/faq/) covers the details, including which subscriptions carry over.
+**[T3 Code](/docs/)** — full documentation for the open-source GUI: install, quickstart, git
+worktrees, remote access, phone and tablet.
 
-## About this site
+**[Cursor](/providers/cursor/)** and **[OpenCode](/providers/opencode/)** — provider setup and
+integration notes.
 
-Every page here records the date it was last checked against the
-[pingdotgg/t3code](https://github.com/pingdotgg/t3code) repository. Where a page describes behaviour
-that comes from a specific GitHub issue or release, it links to it, so you can confirm whether it's
-still true.
+## Not affiliated with anyone
 
-For anything canonical — API guarantees, security posture, roadmap — go to the
-[official documentation](https://pingdotgg-t3code.mintlify.app/introduction), the
-[repository](https://github.com/pingdotgg/t3code), or the
-[Discord](https://discord.gg/jn4EGJjrvv). This site is not affiliated with Ping Labs or t3.gg.
+This is an independent community reference. It is not affiliated with, endorsed by or sponsored by
+OpenAI, Anthropic, Cursor, Ping Labs or t3.gg, and all product names belong to their owners.
+
+That independence is the point: a vendor's own docs will rarely tell you that a bug is open, that
+their Store build is the problem, or that the fix is to stop using their installer. Every page here
+records the date it was last checked and links to the upstream source, so you can verify anything
+yourself.
+
+For canonical information — API guarantees, security posture, roadmaps — always go to the vendor.
 
 ## FAQ
 
-### Is T3 Code free?
+### What is this site?
 
-Yes. T3 Code is open source under the MIT license with no paid tier, no subscription and no account.
-You pay only for the coding agent you connect it to — your existing OpenAI, Anthropic or Cursor
-subscription, or per-token API usage on your own key.
+An independent, community-maintained record of known bugs and working fixes for AI coding tools,
+including Codex, Claude Code, Cursor, OpenCode and T3 Code. Each page is built from upstream issue
+trackers and release notes rather than guesswork.
 
-### What is T3 Code used for?
+### Are these official docs?
 
-It gives coding agents like Codex and Claude Code a graphical workspace instead of a terminal. You get
-persistent chat threads per project, a diff viewer, git worktree isolation so multiple agents can run
-in parallel, and a one-click commit-push-pull-request flow.
+No. This site is not affiliated with OpenAI, Anthropic, Cursor, Ping Labs or t3.gg. It links to each
+vendor's official documentation and issue tracker, and it exists to cover the practical failures that
+official docs generally don't.
 
-### Is T3 Code the same as Create T3 App?
+### Why do some pages say the bug isn't fixed?
 
-No. Create T3 App is a scaffolding CLI for full-stack TypeScript projects. T3 Code is a desktop and
-web GUI for AI coding agents. They share the T3 name and originate from the same community, but they
-are unrelated tools.
+Because it isn't. Where an issue is open upstream with no official fix, this site says so and links
+the issue, rather than inventing a remedy. It also lists the things people have already tried that
+don't help, so you don't repeat them.
 
-### Does T3 Code need Codex installed?
+### How current is this?
 
-You need at least one supported provider CLI installed and authenticated. Codex is the most mature
-integration, but Claude Code, Cursor and OpenCode also work. T3 Code launches the CLI as a subprocess,
-so it cannot authenticate on your behalf.
+Every page shows when it was last checked against the upstream repository. These tools ship very
+frequently, so verify anything critical against the vendor's own sources before relying on it.
 
-### Is T3 Code production ready?
+### Which tool has the most coverage here?
 
-Not yet. The project describes itself as very early stage, ships nightly builds most days, and warns
-about bugs and breaking changes. It is stable enough for daily development work, but pin a version if
-you need reproducibility.
+Codex, currently — including install and download routes, the app-server protocol, and the main
+error clusters. Claude Code coverage is expanding, and T3 Code has full product documentation.
