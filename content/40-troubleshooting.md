@@ -1,11 +1,11 @@
 ---
 slug: troubleshooting
-title: T3 Code Troubleshooting — Fixes for Common Errors
-h1: T3 Code troubleshooting
+title: AI Coding Tool Errors — Full Troubleshooting Index
+h1: Error index
 crumb: Troubleshooting
-description: The errors people actually hit with T3 Code — startup timeouts, missing provider binaries, port conflicts and remote session failures — each with a working fix.
-keywords: t3 code error, t3 code not working, t3 code issues, t3 code troubleshooting, t3 code fix
-updated: 2026-08-04
+description: Every error documented here, indexed by the message you actually see — Codex, Claude Code and T3 Code, each traced to its upstream issue.
+keywords: codex error, claude code error, t3 code error, ai coding tool troubleshooting, coding agent errors
+updated: 2026-08-07
 related: troubleshooting/timed-out-waiting-for-initialize, troubleshooting/codex-not-found, troubleshooting/port-3773-in-use, docs/architecture
 ---
 
@@ -38,6 +38,8 @@ If you're still stuck, find your symptom below.
 | `Codex process is not available` | App-server launched, then crashed | [Fix →](/troubleshooting/codex-process-not-available/) |
 | `Couldn't set up admin/non-admin sandbox` | Windows sandbox ACL failure | [Fix →](/troubleshooting/codex-couldnt-set-up-sandbox/) |
 | `exceeded retry limit, last status: 429` | Quota, auth or provider — read the status code | [Fix →](/troubleshooting/codex-429-exceeded-retry-limit/) |
+| `Unable to connect to API (ECONNRESET)` | Claude Code: proxy, or an open client bug | [Fix →](/troubleshooting/claude-code-unable-to-connect-to-api/) |
+| Bash tool `exit code 1` with no output | Claude Code: shell resolution, often Windows | [Fix →](/troubleshooting/claude-code-exit-codes/) |
 | Provider update loops forever | npm permissions or stale lock | [Fix →](/troubleshooting/update-failing/) |
 | `Missing key at ["thread"]["sessionId"]` | Remote adapter mismatch | [Fix →](/troubleshooting/remote-session-id-missing/) |
 | Can't add a project on a remote server | Known GUI limitation | Use `t3 project` on the server — [details](/docs/remote-access/) |
@@ -85,6 +87,15 @@ them are open upstream bugs with no official fix yet:
 
 The diagnostic that settles it: **run a plain `codex` session in a terminal.** If that fails too, it was
 never a T3 Code problem.
+
+## Claude Code errors
+
+Same principle, different vendor. These originate in the Claude Code CLI:
+
+| Error | What it means |
+| --- | --- |
+| [`Unable to connect to API`](/troubleshooting/claude-code-unable-to-connect-to-api/) | ECONNRESET, ECONNREFUSED and certificate failures — three unrelated causes |
+| [Bash tool exit codes](/troubleshooting/claude-code-exit-codes/) | 1, 126, 127, 137, 143 — and why 126 doesn't mean what it usually means |
 
 ## Things that aren't bugs
 

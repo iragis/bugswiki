@@ -118,6 +118,11 @@ NAV = [
         ("/troubleshooting/codex-couldnt-set-up-sandbox/", "Couldn't set up sandbox"),
         ("/troubleshooting/codex-429-exceeded-retry-limit/", "429 / exceeded retry limit"),
     ]),
+    ("Claude Code", [
+        ("/providers/claude-code/", "Setup & providers"),
+        ("/troubleshooting/claude-code-unable-to-connect-to-api/", "Unable to connect to API"),
+        ("/troubleshooting/claude-code-exit-codes/", "Exit codes 1/126/127/137"),
+    ]),
     ("Compare", [
         ("/compare/", "T3 Code alternatives"),
         ("/compare/t3-code-vs-codex-app/", "vs Codex app"),
