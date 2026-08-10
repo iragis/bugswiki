@@ -40,6 +40,9 @@ If you're still stuck, find your symptom below.
 | `exceeded retry limit, last status: 429` | Quota, auth or provider — read the status code | [Fix →](/troubleshooting/codex-429-exceeded-retry-limit/) |
 | `Unable to connect to API (ECONNRESET)` | Claude Code: proxy, or an open client bug | [Fix →](/troubleshooting/claude-code-unable-to-connect-to-api/) |
 | Bash tool `exit code 1` with no output | Claude Code: shell resolution, often Windows | [Fix →](/troubleshooting/claude-code-exit-codes/) |
+| Stuck on `Checking connectivity` / `Thinking` | Claude Code: proxy bug, or a stalled stream | [Fix →](/troubleshooting/claude-code-stuck/) |
+| `Stop hook error: JSON validation failed` | Claude Code: Stop validates strictly | [Fix →](/troubleshooting/claude-code-hook-errors/) |
+| `API Error 529 Overloaded` | Anthropic capacity, not your quota | [Fix →](/troubleshooting/claude-code-api-errors/) |
 | Provider update loops forever | npm permissions or stale lock | [Fix →](/troubleshooting/update-failing/) |
 | `Missing key at ["thread"]["sessionId"]` | Remote adapter mismatch | [Fix →](/troubleshooting/remote-session-id-missing/) |
 | Can't add a project on a remote server | Known GUI limitation | Use `t3 project` on the server — [details](/docs/remote-access/) |
@@ -96,6 +99,9 @@ Same principle, different vendor. These originate in the Claude Code CLI:
 | --- | --- |
 | [`Unable to connect to API`](/troubleshooting/claude-code-unable-to-connect-to-api/) | ECONNRESET, ECONNREFUSED and certificate failures — three unrelated causes |
 | [Bash tool exit codes](/troubleshooting/claude-code-exit-codes/) | 1, 126, 127, 137, 143 — and why 126 doesn't mean what it usually means |
+| [Stuck / hanging](/troubleshooting/claude-code-stuck/) | The word it freezes on identifies the cause |
+| [Hook errors](/troubleshooting/claude-code-hook-errors/) | Stop hooks validate strictly; other events don't |
+| [API error codes](/troubleshooting/claude-code-api-errors/) | 429 is your quota, 529 is their capacity |
 
 ## Things that aren't bugs
 

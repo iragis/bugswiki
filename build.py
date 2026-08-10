@@ -122,6 +122,9 @@ NAV = [
         ("/providers/claude-code/", "Setup & providers"),
         ("/troubleshooting/claude-code-unable-to-connect-to-api/", "Unable to connect to API"),
         ("/troubleshooting/claude-code-exit-codes/", "Exit codes 1/126/127/137"),
+        ("/troubleshooting/claude-code-stuck/", "Stuck / hanging"),
+        ("/troubleshooting/claude-code-hook-errors/", "Hook errors"),
+        ("/troubleshooting/claude-code-api-errors/", "API errors 400-529"),
     ]),
     ("Compare", [
         ("/compare/", "T3 Code alternatives"),
